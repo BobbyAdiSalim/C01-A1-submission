@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor User
+  participant RS as RunnableSequence
+  participant CPT as ChatPromptTemplate
+  participant COA as ChatOpenAI (BaseChatModel)
+  participant SOP as StringOutputParser
+  User->>RS: chain.invoke({ topic: "ice cream" })
+  RS->>CPT: step.invoke({topic: "ice cream"}, patchConfig(...))
+  CPT->>RS: this.formatPromptValue({ topic: "ice cream" })
+  COA->>SOP: AIMessage
+  SOP->>User: output response string returned to user
+
+%% Initial (incomplete) sequence diagram for the runnable chain.
+%% Found these files: libs\langchain-core\src\runnables\base.ts, libs\langchain-core\src\prompts\chat.ts, and libs\langchain-core\src\prompts\base.ts
+%% Followed the data flow from the first invoke() call in RunnableSequence, which calls the step's invoke() method, which in this case is a ChatPromptTemplate. The ChatPromptTemplate's invoke() method calls its formatPromptValue() method to format the prompt, which is returned to RunnableSequence.
