@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor User
+  participant RS as RunnableSequence
+  participant CPT as ChatPromptTemplate
+  participant COA as ChatOpenAI (BaseChatModel)
+  participant SOP as StringOutputParser
+  User->>RS: chain.invoke({ topic: "ice cream" })
+  RS->>CPT: step.invoke({topic: "ice cream"}, patchConfig(...))
+  CPT-->>RS: return formatMessages({ topic: "ice cream" })
+  RS->>COA: step.invoke(formattedPrompt, patchConfig(...))
+  COA->>COA: chatGeneration = generatePrompt(...)
+  COA->>COA: generate(...)
+  COA->>COA: _generate(...) generates an AIMessage object
+  COA-->>RS: return chatGeneration.message as OutputMessageType <br> (AIMessage object)
+  RS->>SOP: step.invoke(generatedMessage, patchConfig(...))
+  SOP-->>RS: return parseResult(...) <br> input is some formatting of generatedMessage
+  RS-->>User: parseResult(...) output returned to the user
+
+%% Completed some missing gaps from draft 2, in particular the generation of the AIMessage object.
+%% Followed the data flow from the invoke() call in BaseChatModel until the generation of the AIMessage object, which is found in libs\providers\langchain-openai\src\chat_models\index.ts, libs\providers\langchain-openai\src\chat_models\completions.ts, and libs\providers\langchain-openai\src\chat_models\responses.ts in the implementations of the _generate() function.
+%% Re-examined the inheritance of ChatOpenAi and confirms that the invoke() implementation returns an AIMessage object.

@@ -1,9 +1,0 @@
-sequenceDiagram
-  actor User
-  participant RS as RunnableSequence
-  participant CPT as ChatPromptTemplate
-  participant COA as ChatOpenAI (BaseChatModel)
-  participant SOP as StringOutputParser
-  User->>RS: chain.invoke({ topic: "ice cream" })
-  COA->>SOP: AIMessage
-  SOP->>User: output response string returned to user
