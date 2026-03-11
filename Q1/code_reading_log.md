@@ -1,5 +1,7 @@
 # Code Reading Log
 
+_Unless specified otherwise, I navigated through class and method definitions using the navigation tools built into VSCode._
+
 - First I set up VSCode navigation tools to help me find definitions and implementations of functions.
 - Started by checking if the provided example code in the handout is from the repository by searching for lines of code from the example in the repository; found the exact file at `examples\src\langchain-classic\guides\expression_language\get_started\basic.ts`
 - Went into the definition of `pipe()` as the handout suggested; found it in `libs\langchain-core\src\runnables\base.ts` as a method in the `Runnable` class. (line 615)
