@@ -23,6 +23,8 @@
 - `Serializable`
 
   found in line 98 of `libs\langchain-core\src\load\serializable.ts`; found by navigating to the definition of the class using VSCode tools.
+
 ---
+
 ### Question 2.2
 - 

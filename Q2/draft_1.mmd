@@ -1,0 +1,28 @@
+classDiagram
+  class Runnable~I, O~{
+  }
+  class BaseOutputParser~T~{
+  }
+  class  BaseLLMOutputParser~T~{
+  }
+  class  BaseTransformOutputParser~T~{
+  }
+  class  BaseCumulativeTransformOutputParser~T~{
+  }
+  class  JsonOutputParser~T~{
+  }
+  class  StringOutputParser~T~{
+  }
+  class  XMLOutputParser~T~{
+  }
+  
+  Runnable <|-- BaseLLMOutputParser
+  BaseLLMOutputParser <|-- BaseOutputParser
+  BaseOutputParser <|-- BaseTransformOutputParser
+  BaseTransformOutputParser <|-- StringOutputParser
+  BaseTransformOutputParser <|-- BaseCumulativeTransformOutputParser
+  BaseCumulativeTransformOutputParser <|-- JsonOutputParser
+  BaseCumulativeTransformOutputParser <|-- XMLOutputParser
+
+%% Initial UML class diagram. Finished the inheritance hierarchy of the required classes.
+%% Found the definitions of each required classes in their respective source files, as explained in the code reading log, and inspected their parent classes up to Runnable.
