@@ -1,0 +1,55 @@
+classDiagram
+  class Runnable~I, O~ {
+    +invoke(input : I) Promise~O~*
+    +pipe~P~(coercable : RunnableLike~O, P~) Runnable~I, P~ 
+  }
+  <<abstract>> Runnable
+
+  class  BaseLLMOutputParser~T~ {
+    +parseResult(generations : Generation[]) Promise~T~*
+    +parseResultWithPrompt(generations : Generation[], _prompt: PromptValue) Promise~T~
+    +invoke(input : I) Promise~O~
+  }
+  <<abstract>> BaseLLMOutputParser
+
+  class BaseOutputParser~T~ {
+    +parseResult(generations : Generation[]) Promise~T~
+    +parse(text : string) Promise~T~*
+    +parseWithPrompt(text : string, _prompt : PromptValue) Promise~T~
+    +getFormatInstructions() string*
+  }
+  <<abstract>> BaseOutputParser
+
+  class  BaseTransformOutputParser~T~ {
+    +transform(inputGenerator : AsyncGenerator, options : BaseCallbackConfig) AsyncGenerator~T~
+  }
+  <<abstract>> BaseTransformOutputParser
+
+  class  BaseCumulativeTransformOutputParser~T~ {
+    +parsePartialResult(generations : Generation[]) Promise~T~*
+    +getFormatInstructions() string
+  }
+  <<abstract>> BaseCumulativeTransformOutputParser
+
+  class  JsonOutputParser~T~ {
+
+  }
+
+  class  StringOutputParser~T~ {
+    
+  }
+
+  class  XMLOutputParser~T~ {
+
+  }
+  
+  Runnable <|-- BaseLLMOutputParser
+  BaseLLMOutputParser <|-- BaseOutputParser
+  BaseOutputParser <|-- BaseTransformOutputParser
+  BaseTransformOutputParser <|-- StringOutputParser
+  BaseTransformOutputParser <|-- BaseCumulativeTransformOutputParser
+  BaseCumulativeTransformOutputParser <|-- JsonOutputParser
+  BaseCumulativeTransformOutputParser <|-- XMLOutputParser
+
+%% Added some initial key methods for the abstract classes. Added abstract and access specifiers.
+%% Read through the previously already discovered files in more detail, observing which methods and attributes seem important.
