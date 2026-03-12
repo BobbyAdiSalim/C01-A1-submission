@@ -1,0 +1,66 @@
+classDiagram
+  class Runnable~I, O~ {
+    +invoke(input : I) Promise~O~*
+    +pipe~P~(coercable : RunnableLike~O, P~) Runnable~I, P~ 
+  }
+  <<abstract>> Runnable
+
+  class BaseLLMOutputParser~T~ {
+    +parseResult(generations : Generation[]) Promise~T~*
+    +parseResultWithPrompt(generations : Generation[], _prompt: PromptValue) Promise~T~
+    +invoke(input : I) Promise~O~
+  }
+  <<abstract>> BaseLLMOutputParser
+
+  class BaseOutputParser~T~ {
+    +parseResult(generations : Generation[]) Promise~T~
+    +parse(text : string) Promise~T~*
+    +parseWithPrompt(text : string, _prompt : PromptValue) Promise~T~
+    +getFormatInstructions() string*
+  }
+  <<abstract>> BaseOutputParser
+
+  class BaseTransformOutputParser~T~ {
+    +_transform(inputGenerator : AsyncGenerator) AsyncGenerator~T~
+    +transform(inputGenerator : AsyncGenerator, options : BaseCallbackConfig) AsyncGenerator~T~
+  }
+  <<abstract>> BaseTransformOutputParser
+
+  class BaseCumulativeTransformOutputParser~T~ {
+    #diff : bool
+    #_diff(prev, next) any*
+    +parsePartialResult(generations : Generation[]) Promise~T~*
+    +_transform(inputGenerator : AsyncGenerator) AsyncGenerator<T>
+    +getFormatInstructions() string
+  }
+  <<abstract>> BaseCumulativeTransformOutputParser
+
+  class JsonOutputParser~T~ {
+    #_diff(prev, next) Operation[]
+    +parsePartialResult(generations : Generation[]) Promise~T~
+    +parse(text : string) Promise~T~
+    +getFormatInstructions() string
+  }
+
+  class StringOutputParser {
+    +parse(text : string) string
+    +getFormatInstructions() string
+  }
+
+  class XMLOutputParser {
+    #_diff(prev, next) Operation[]
+    +parsePartialResult(generations : Generation[]) Promise~XMLResult~
+    +parse(text : string) Promise~XMLResult~
+    +getFormatInstructions() string
+  }
+  
+  Runnable <|-- BaseLLMOutputParser
+  BaseLLMOutputParser <|-- BaseOutputParser
+  BaseOutputParser <|-- BaseTransformOutputParser
+  BaseTransformOutputParser <|-- StringOutputParser
+  BaseTransformOutputParser <|-- BaseCumulativeTransformOutputParser
+  BaseCumulativeTransformOutputParser <|-- JsonOutputParser
+  BaseCumulativeTransformOutputParser <|-- XMLOutputParser
+
+%% Removed a mistake from previous drafts: StringOutputParser and XMLOutputParser don't have generic type parameters. Completed all the key methods.
+%% Read through the previously already discovered files in more detail, observing which key methods or attributes were still missing from draft 2.

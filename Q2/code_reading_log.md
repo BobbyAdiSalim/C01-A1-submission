@@ -15,3 +15,10 @@ _Unless specified otherwise, I navigated through class and method definitions us
 - Noticed that `BaseCumulativeTransformOutputParser` inherits from `BaseTransformOutputParser`, a class that we visited previously. 
 - Searched for the term `"class XMLOutputParser"` in the whole repository to find the class definition; found it in line 39 of `libs\langchain-core\src\output_parsers\xml.ts`.
 - Noticed that it inherits from `BaseCumulativeTransformOutputParser`, which is the same parent class as `JsonOutputParser`.
+- Observed key methods and attributes starting from `Runnable`.
+- Recalled from Q1 that `Runnable` has `invoke()` and `pipe()`, both of which seem important.
+- Read the definition of `BaseLLMOutputParser` and identified the `invoke()` implementation  and the two parsing functions as key methods.
+- Read the definition of `BaseOutputParser` and identified the 3 parsing functions and `getFormatInstructions()` as key methods.
+- Read the definition of `BaseTransformOutputParser` and identified that it only has 2 methods defined inside of the class; both of them are important.
+- Read the definition of `BaseCumulativeTransformOutputParser` and identified the `parsePartialResult()` method, and `_transform()` and `getFormatInstructions()` implementation as key methods.
+- Read the 3 concrete classes' definitions, and identified that the key methods defined by them are the implementations of their parsing methods and the `getFormatInstructions()` method.
