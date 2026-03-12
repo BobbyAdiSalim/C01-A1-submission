@@ -1,0 +1,3 @@
+### Design Pattern Analysis
+
+The output parser system follows the strategy design pattern. We can observe that we have 3 different concrete classes that each implement different "strategies" for parsing the LLM output. All 3 classes inherit (directly or indirectly) from `BaseTransformOutputParser`. This class (along with the other parent classes) invoke some common interfaces for the 3 concrete classes, such as `invoke()`, `parseResult()`, `parse()`, and `transform()`. Therefore, if we need an output parser we can use a `BaseTransformOutputParser` abstract type and the 3 concrete classes are interchangeable depending on what output we want (string, JSON, or XML).
